@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Additional Details - Real Estate</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+
+<body>
+  <div class="container">
+    <div class="card">
+      <h1>Additional Details (Optional)</h1>
+      <p class="subtitle">Our team will contact you shortly on WhatsApp or call.<br>
+        You may fill these optional details to speed up the process.</p>
+
+      <form id="extraForm">
+        <div class="form-section">
+          <h3>Owner Details</h3>
+          <div class="form-group">
+            <label for="ownerName">Owner Name</label>
+            <input type="text" id="ownerName" name="ownerName">
+          </div>
+          <div class="form-group">
+            <label for="ownerPhone">Owner Phone</label>
+            <input type="tel" id="ownerPhone" name="ownerPhone" pattern="[0-9]{10}">
+          </div>
+        </div>
+
+        <div class="form-section">
+          <h3>Tenant Details</h3>
+          <div class="form-group">
+            <label for="tenantName">Tenant Name</label>
+            <input type="text" id="tenantName" name="tenantName">
+          </div>
+          <div class="form-group">
+            <label for="tenantPhone">Tenant Phone</label>
+            <input type="tel" id="tenantPhone" name="tenantPhone" pattern="[0-9]{10}">
+          </div>
+        </div>
+
+        <div class="form-section">
+          <h3>Property Details</h3>
+          <div class="form-group">
+            <label for="flatNo">Flat Number</label>
+            <input type="text" id="flatNo" name="flatNo">
+          </div>
+          <div class="form-group">
+            <label for="building">Building</label>
+            <input type="text" id="building" name="building">
+          </div>
+          <div class="form-group">
+            <label for="rentAmount">Rent Amount</label>
+            <input type="number" id="rentAmount" name="rentAmount">
+          </div>
+          <div class="form-group">
+            <label for="durationMonths">Duration (months)</label>
+            <input type="number" id="durationMonths" name="durationMonths">
+          </div>
+          <div class="form-group">
+            <label for="preferredDate">Preferred Visit Date</label>
+            <input type="date" id="preferredDate" name="preferredDate">
+          </div>
+        </div>
+
+        <div class="form-section">
+          <h3>Payment Option</h3>
+          <div class="radio-group">
+            <label>
+              <input type="radio" name="paymentOption" value="online" checked>
+              Online Pay Before Visit
+            </label>
+            <label>
+              <input type="radio" name="paymentOption" value="pay_at_visit">
+              Pay at Home / Pay at Visit
+            </label>
+          </div>
+        </div>
+
+        <div class="btn-group">
+          <button type="submit" class="btn btn-primary">Submit Details</button>
+          <button type="button" class="btn btn-secondary" onclick="skip()">Skip</button>
+        </div>
+      </form>
+
+      <div id="message" class="message"></div>
+    </div>
+  </div>
+
+  <script src="main.js"></script>
+</body>
+
+</html>

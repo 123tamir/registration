@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Field Staff Dashboard - Real Estate</title>
+    <link rel="stylesheet" href="/styles.css">
+</head>
+
+<body>
+    <div class="dashboard">
+        <header>
+            <h1>Field Staff Dashboard</h1>
+            <button class="btn btn-secondary" onclick="logout()">Logout</button>
+        </header>
+
+        <div class="dashboard-content">
+            <div id="visitsList"></div>
+        </div>
+
+        <!-- Complete Visit Modal -->
+        <div id="completeModal" class="modal">
+            <div class="modal-content">
+                <span class="close" onclick="closeCompleteModal()">&times;</span>
+                <h2>Complete Visit</h2>
+                <form id="completeForm">
+                    <input type="hidden" id="completeId">
+
+                    <div class="form-group">
+                        <label>Documents Collected</label>
+                        <textarea id="documents" rows="4" placeholder="List documents collected..."></textarea>
+                    </div>
+
+                    <div id="paymentSection" class="form-group" style="display:none;">
+                        <label>
+                            <input type="checkbox" id="paymentCollected">
+                            Payment Collected
+                        </label>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary">Mark Visit Complete</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="/notifications.js"></script>
+    <script src="/field.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Backend Dashboard - Real Estate</title>
+    <link rel="stylesheet" href="/styles.css">
+</head>
+
+<body>
+    <div class="dashboard">
+        <header>
+            <h1>Backend Staff Dashboard</h1>
+            <button class="btn btn-secondary" onclick="logout()">Logout</button>
+        </header>
+
+        <div class="dashboard-content">
+            <div id="appointmentsList"></div>
+        </div>
+
+        <!-- Edit Modal -->
+        <div id="editModal" class="modal">
+            <div class="modal-content">
+                <span class="close" onclick="closeEditModal()">&times;</span>
+                <h2>Edit Appointment</h2>
+                <form id="editForm">
+                    <input type="hidden" id="editId">
+
+                    <div class="form-group">
+                        <label>Owner Name</label>
+                        <input type="text" id="editOwnerName">
+                    </div>
+                    <div class="form-group">
+                        <label>Owner Phone</label>
+                        <input type="tel" id="editOwnerPhone">
+                    </div>
+                    <div class="form-group">
+                        <label>Tenant Name</label>
+                        <input type="text" id="editTenantName">
+                    </div>
+                    <div class="form-group">
+                        <label>Tenant Phone</label>
+                        <input type="tel" id="editTenantPhone">
+                    </div>
+                    <div class="form-group">
+                        <label>Flat No</label>
+                        <input type="text" id="editFlatNo">
+                    </div>
+                    <div class="form-group">
+                        <label>Building</label>
+                        <input type="text" id="editBuilding">
+                    </div>
+                    <div class="form-group">
+                        <label>Rent Amount</label>
+                        <input type="number" id="editRentAmount">
+                    </div>
+                    <div class="form-group">
+                        <label>Duration (months)</label>
+                        <input type="number" id="editDurationMonths">
+                    </div>
+                    <div class="form-group">
+                        <label>Payment Option</label>
+                        <select id="editPaymentOption">
+                            <option value="online">Online Pay Before Visit</option>
+                            <option value="pay_at_visit">Pay at Visit</option>
+                        </select>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary">Save Changes</button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Assign Modal -->
+        <div id="assignModal" class="modal">
+            <div class="modal-content">
+                <span class="close" onclick="closeAssignModal()">&times;</span>
+                <h2>Assign Visit</h2>
+                <form id="assignForm">
+                    <input type="hidden" id="assignId">
+
+                    <div class="form-group">
+                        <label>Field Staff</label>
+                        <select id="fieldStaffSelect" required></select>
+                    </div>
+                    <div class="form-group">
+                        <label>Visit Date & Time</label>
+                        <input type="datetime-local" id="visitDate" required>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary">Assign Visit</button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Complete Modal -->
+        <div id="completeModal" class="modal">
+            <div class="modal-content">
+                <span class="close" onclick="closeCompleteModal()">&times;</span>
+                <h2>Complete Documentation</h2>
+                <form id="completeForm">
+                    <input type="hidden" id="completeId">
+
+                    <div class="form-group">
+                        <label>Biometric Reference Number</label>
+                        <input type="text" id="biometricRefNumber" required>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary">Mark Complete</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="/notifications.js"></script>
+    <script src="/admin.js"></script>
+</body>
+
+</html>
